@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIONEER BUS | تأكيد رحلة الجامعة</title>
+    <!-- أيقونة التبويب في المتصفح -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- الهيدر المودرن -->
+        <header class="header">
+            <div class="brand-logo-wrap">
+                <img src="PIONEER-logo.webp" alt="PIONEER BUS Logo" class="brand-logo">
+            </div>
+            <div class="logo-badge">PIONEER BUS</div>
+            <h1>تأكيد رحلة الجامعة</h1>
+            <p id="today-date">جاري تحميل التاريخ...</p>
+            <div class="mode-switch">
+                <button id="btn-show-user" class="mode-btn active" onclick="showUserView()">واجهة الركاب</button>
+                <button id="btn-show-admin" class="mode-btn" onclick="openAdminModal()">لوحة الأدمن 🔒</button>
+            </div>
+        </header>
+
+        <!-- ================= واجهة المستخدم ================= -->
+        <main id="user-view">
+            <!-- بانر إغلاق التصويت (بيظهر تلقائي لما الأدمن يقفل التصويت) -->
+            <div id="voting-closed-banner" class="card closed-banner hidden">
+                <h2>⛔ التصويت مغلق حالياً</h2>
+                <p>تم انتهاء وقت التسجيل لليوم، سيُفتح التصويت تلقائياً في:</p>
+                <div id="reopen-time-text" class="reopen-badge">--</div>
+            </div>
+
+            <section id="vote-form-card" class="card vote-section">
+                <!-- الاسم -->
+                <div class="input-group">
+                    <label for="rider-name">الاسم بالكامل <span class="req">*</span></label>
+                    <input type="text" id="rider-name" placeholder="اكتب اسمك ثلاثي..." autocomplete="off">
+                </div>
+
+                <!-- النوع (طالب / دكتور) -->
+                <div class="input-group">
+                    <label>الصِفة <span class="req">*</span></label>
+                    <div class="role-selector">
+                        <label class="role-option">
+                            <input type="radio" name="rider-role" value="طالب">
+                            <span>🎓 طالب</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="rider-role" value="دكتور">
+                            <span>👨‍🏫 دكتور</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- اختيار المحطة -->
+                <div class="input-group">
+                    <label for="rider-station">المحطة <span class="req">*</span></label>
+                    <select id="rider-station" onchange="onStationChange()">
+                        <option value="">جاري تحميل المحطات...</option>
+                    </select>
+                </div>
+
+                <!-- اختيار مكان الركوب (يتغير حسب المحطة) -->
+                <div class="input-group">
+                    <label for="rider-pickup">مكان الركوب <span class="req">*</span></label>
+                    <select id="rider-pickup" disabled>
+                        <option value="">-- اختر المحطة أولاً --</option>
+                    </select>
+                </div>
+
+                <!-- أزرار التصويت -->
+                <div class="vote-buttons">
+                    <button id="btn-going" class="btn btn-going" onclick="submitVote('going')">
+                        <span>✅</span> رايح الجامعة
+                    </button>
+                    <button id="btn-not-going" class="btn btn-not-going" onclick="submitVote('not_going')">
+                        <span>❌</span> مش رايح
+                    </button>
+                </div>
+                <div id="status-message" class="status-message"></div>
+            </section>
+        </main>
+
+        <!-- ================= لوحة تحكم الأدمن ================= -->
+        <main id="admin-view" class="hidden">
+            <!-- التحكم في حالة التصويت -->
+            <section class="card voting-control-card">
+                <div class="control-header">
+                    <div>
+                        <h2 class="section-title" style="margin-bottom: 2px;">⏱️ حالة التصويت</h2>
+                        <span id="admin-voting-status" class="status-pill open">مفتوح الآن</span>
+                    </div>
+                    <button id="toggle-voting-btn" class="btn btn-not-going btn-sm" onclick="toggleVotingStatus()">
+                        ⛔ إيقاف التصويت
+                    </button>
+                </div>
+                <p id="admin-voting-note" class="control-note">عند الضغط على "إيقاف التصويت"، سيُغلق فوراً ويُفتح تلقائياً بعد 12 ساعة.</p>
+            </section>
+
+            <!-- إحصائيات اليوم -->
+            <section class="stats-grid">
+                <div class="stat-card going-stat">
+                    <span class="stat-number" id="admin-count-going">0</span>
+                    <span class="stat-label">إجمالي الرايحين</span>
+                </div>
+                <div class="stat-card not-going-stat">
+                    <span class="stat-number" id="admin-count-not-going">0</span>
+                    <span class="stat-label">إجمالي المعتذرين</span>
+                </div>
+            </section>
+
+            <!-- إدارة المحطات وأماكن الركوب -->
+            <section class="card">
+                <h2 class="section-title">📍 1. إدارة المحطات الرئيسية</h2>
+                <div class="add-station-form">
+                    <input type="text" id="new-station-name" placeholder="اسم المحطة الجديدة...">
+                    <button class="btn btn-going btn-sm" onclick="addStation()">إضافة +</button>
+                </div>
+                <ul id="admin-stations-list" class="tags-list"></ul>
+
+                <hr class="divider">
+
+                <h2 class="section-title">🚏 2. إضافة مكان ركوب تابع لمحطة</h2>
+                <div class="add-pickup-form">
+                    <select id="admin-pickup-station-select">
+                        <option value="">-- اختر المحطة --</option>
+                    </select>
+                    <input type="text" id="new-pickup-name" placeholder="اسم مكان الركوب (مثال: أمام المسجد)...">
+                    <button class="btn btn-going btn-sm" onclick="addPickupPoint()">إضافة مكان الركوب +</button>
+                </div>
+                <ul id="admin-pickups-list" class="tags-list"></ul>
+            </section>
+
+            <!-- قائمة الحضور الكاملة -->
+            <section class="card list-section">
+                <div class="list-header">
+                    <h2 class="section-title">📋 كشف اليوم بالتفصيل</h2>
+                    <button class="btn-refresh" onclick="fetchVotes()">🔄 تحديث</button>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchAdminTab('going')">الرايحين (<span id="tab-count-going">0</span>)</button>
+                    <button class="tab-btn" onclick="switchAdminTab('not_going')">المعتذرين (<span id="tab-count-not-going">0</span>)</button>
+                </div>
+
+                <ul id="admin-votes-list" class="students-list">
+                    <li class="empty-state">جاري تحميل البيانات...</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- نافذة باسورد الأدمن -->
+    <div id="admin-modal" class="modal hidden">
+        <div class="modal-content card">
+            <h3>🔒 دخول لوحة الأدمن</h3>
+            <p>من فضلك أدخل كلمة المرور للمتابعة</p>
+            <input type="password" id="admin-password-input" placeholder="كلمة المرور...">
+            <div id="modal-error" class="status-message status-error"></div>
+            <div class="modal-actions">
+                <button class="btn btn-going btn-sm" onclick="checkAdminPassword()">دخول</button>
+                <button class="btn btn-not-going btn-sm" onclick="closeAdminModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
