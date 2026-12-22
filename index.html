@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIONEER BUS | تأكيد رحلة الجامعة</title>
+    <title>PRIME BUS | تأكيد رحلة الجامعة</title>
     <!-- أيقونة التبويب في المتصفح -->
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="shortcut icon" type="image/png" href="favicon.png">
@@ -19,7 +19,7 @@
             <div class="brand-logo-wrap">
                 <img src="PIONEER-logo.webp" alt="PIONEER BUS Logo" class="brand-logo">
             </div>
-            <div class="logo-badge">PIONEER BUS</div>
+            <div class="logo-badge">PRIME BUS</div>
             <h1>تأكيد رحلة الجامعة</h1>
             <p id="today-date">جاري تحميل التاريخ...</p>
             <div class="mode-switch">
@@ -58,7 +58,21 @@
                         </label>
                     </div>
                 </div>
+<!-- الكلية -->
+<div class="form-group">
+  <label for="collegeSelect">الكلية <span style="color:#ef4444">*</span></label>
+  <select id="collegeSelect" name="college" required>
+    <option value="">-- اختر الكلية --</option>
+  </select>
+</div>
 
+<!-- السنة الدراسية -->
+<div class="form-group" id="yearGroup">
+  <label for="yearSelect">السنة الدراسية <span style="color:#ef4444">*</span></label>
+  <select id="yearSelect" name="academicYear" required>
+    <option value="">-- اختر السنة الدراسية --</option>
+  </select>
+</div>
                 <!-- اختيار المحطة -->
                 <div class="input-group">
                     <label for="rider-station">المحطة <span class="req">*</span></label>
@@ -170,7 +184,25 @@
             </div>
         </div>
     </div>
+<!-- إدارة الكليات -->
+<div class="admin-section" style="margin-top: 20px;">
+  <h3>إدارة الكليات</h3>
+  <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+    <input type="text" id="newCollegeInput" placeholder="اكتب اسم الكلية..." style="flex: 1;">
+    <button type="button" id="addCollegeBtn">إضافة</button>
+  </div>
+  <ul id="collegesList" style="list-style: none; padding: 0;"></ul>
+</div>
 
+<!-- إدارة السنوات الدراسية -->
+<div class="admin-section" style="margin-top: 20px;">
+  <h3>إدارة السنوات الدراسية</h3>
+  <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+    <input type="text" id="newYearInput" placeholder="مثال: الفرقة الأولى" style="flex: 1;">
+    <button type="button" id="addYearBtn">إضافة</button>
+  </div>
+  <ul id="yearsList" style="list-style: none; padding: 0;"></ul>
+</div>
     <script src="script.js"></script>
 </body>
 </html>

@@ -414,3 +414,126 @@ function switchAdminTab(tab) {
 // تشغيل جلب البيانات أول ما الصفحة تفتح
 fetchVotingSettings();
 fetchStationsAndPickups();
+// مفاتيح التخزين (لو عايز تغيرها مفيش مشكلة)
+const COLLEGES_KEY = 'prime_bus_colleges';
+const YEARS_KEY = 'prime_bus_years';
+
+// تحميل القوائم
+function getList(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveList(key, list) {
+  localStorage.setItem(key, JSON.stringify(list));
+}
+
+// تحديث القوائم المنسدلة في واجهة الركاب + قوائم لوحة الأدمن
+function renderCollegesAndYears() {
+  const colleges = getList(COLLEGES_KEY);
+  const years = getList(YEARS_KEY);
+
+  // 1) تحديث select الكلية للركاب
+  const collegeSelect = document.getElementById('collegeSelect');
+  if (collegeSelect) {
+    collegeSelect.innerHTML = '<option value="">-- اختر الكلية --</option>';
+    colleges.forEach((item) => {
+      const opt = document.createElement('option');
+      opt.value = item;
+      opt.textContent = item;
+      collegeSelect.appendChild(opt);
+    });
+  }
+
+  // 2) تحديث select السنة الدراسية للركاب
+  const yearSelect = document.getElementById('yearSelect');
+  if (yearSelect) {
+    yearSelect.innerHTML = '<option value="">-- اختر السنة الدراسية --</option>';
+    years.forEach((item) => {
+      const opt = document.createElement('option');
+      opt.value = item;
+      opt.textContent = item;
+      yearSelect.appendChild(opt);
+    });
+  }
+
+  // 3) تحديث قائمة الكليات في لوحة الأدمن
+  const collegesList = document.getElementById('collegesList');
+  if (collegesList) {
+    collegesList.innerHTML = '';
+    colleges.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:6px 10px; margin-bottom:6px; background:rgba(255,255,255,0.06); border-radius:6px;';
+      li.innerHTML = `<span>${item}</span><button type="button" onclick="deleteCollege(${index})" style="background:#ef4444; color:#fff; border:none; border-radius:4px; padding:4px 8px; cursor:pointer;">حذف</button>`;
+      collegesList.appendChild(li);
+    });
+  }
+
+  // 4) تحديث قائمة السنوات الدراسية في لوحة الأدمن
+  const yearsList = document.getElementById('yearsList');
+  if (yearsList) {
+    yearsList.innerHTML = '';
+    years.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:6px 10px; margin-bottom:6px; background:rgba(255,255,255,0.06); border-radius:6px;';
+      li.innerHTML = `<span>${item}</span><button type="button" onclick="deleteYear(${index})" style="background:#ef4444; color:#fff; border:none; border-radius:4px; padding:4px 8px; cursor:pointer;">حذف</button>`;
+      yearsList.appendChild(li);
+    });
+  }
+}
+
+// إضافة / حذف كلية
+function addCollege() {
+  const input = document.getElementById('newCollegeInput');
+  const val = input.value.trim();
+  if (!val) return;
+  const list = getList(COLLEGES_KEY);
+  if (!list.includes(val)) {
+    list.push(val);
+    saveList(COLLEGES_KEY, list);
+  }
+  input.value = '';
+  renderCollegesAndYears();
+}
+
+function deleteCollege(index) {
+  const list = getList(COLLEGES_KEY);
+  list.splice(index, 1);
+  saveList(COLLEGES_KEY, list);
+  renderCollegesAndYears();
+}
+
+// إضافة / حذف سنة دراسية
+function addYear() {
+  const input = document.getElementById('newYearInput');
+  const val = input.value.trim();
+  if (!val) return;
+  const list = getList(YEARS_KEY);
+  if (!list.includes(val)) {
+    list.push(val);
+    saveList(YEARS_KEY, list);
+  }
+  input.value = '';
+  renderCollegesAndYears();
+}
+
+function deleteYear(index) {
+  const list = getList(YEARS_KEY);
+  list.splice(index, 1);
+  saveList(YEARS_KEY, list);
+  renderCollegesAndYears();
+}
+
+// ربط الأزرار عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', () => {
+  renderCollegesAndYears();
+
+  const addCollegeBtn = document.getElementById('addCollegeBtn');
+  if (addCollegeBtn) addCollegeBtn.addEventListener('click', addCollege);
+
+  const addYearBtn = document.getElementById('addYearBtn');
+  if (addYearBtn) addYearBtn.addEventListener('click', addYear);
+});
