@@ -547,3 +547,58 @@ body {
     object-fit: contain;
     display: block;
 }
+/* تنسيق القائمتين المنسدلتين داخل فورم الركاب */
+#collegeSelect,
+#yearSelect {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(10, 20, 38, 0.85);
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+#collegeSelect:focus,
+#yearSelect:focus {
+  border-color: #14b8a6;
+}
+
+/* تنسيق أقسام إدارة الكليات والسنوات الدراسية */
+.admin-section {
+  background: rgba(15, 27, 48, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 16px;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.admin-section h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #14b8a6;
+}
+
+.admin-section input[type="text"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(6, 13, 26, 0.9);
+  color: #ffffff;
+  outline: none;
+}
+
+.admin-section button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background-color: #14b8a6;
+  color: #060d1a;
+  font-weight: bold;
+  cursor: pointer;
+}

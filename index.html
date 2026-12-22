@@ -118,6 +118,25 @@
                 <p id="admin-voting-note" class="control-note">عند الضغط على "إيقاف التصويت"، سيُغلق فوراً ويُفتح تلقائياً بعد 12 ساعة.</p>
             </section>
 
+<!-- إدارة الكليات -->
+<div class="admin-section" style="margin-top: 20px;">
+  <h3>إدارة الكليات</h3>
+  <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+    <input type="text" id="newCollegeInput" placeholder="اكتب اسم الكلية..." style="flex: 1;">
+    <button type="button" id="addCollegeBtn">إضافة</button>
+  </div>
+  <ul id="collegesList" style="list-style: none; padding: 0;"></ul>
+</div>
+
+<!-- إدارة السنوات الدراسية -->
+<div class="admin-section" style="margin-top: 20px;">
+  <h3>إدارة السنوات الدراسية</h3>
+  <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+    <input type="text" id="newYearInput" placeholder="مثال: الفرقة الأولى" style="flex: 1;">
+    <button type="button" id="addYearBtn">إضافة</button>
+  </div>
+  <ul id="yearsList" style="list-style: none; padding: 0;"></ul>
+</div>
             <!-- إحصائيات اليوم -->
             <section class="stats-grid">
                 <div class="stat-card going-stat">
@@ -184,25 +203,6 @@
             </div>
         </div>
     </div>
-<!-- إدارة الكليات -->
-<div class="admin-section" style="margin-top: 20px;">
-  <h3>إدارة الكليات</h3>
-  <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-    <input type="text" id="newCollegeInput" placeholder="اكتب اسم الكلية..." style="flex: 1;">
-    <button type="button" id="addCollegeBtn">إضافة</button>
-  </div>
-  <ul id="collegesList" style="list-style: none; padding: 0;"></ul>
-</div>
-
-<!-- إدارة السنوات الدراسية -->
-<div class="admin-section" style="margin-top: 20px;">
-  <h3>إدارة السنوات الدراسية</h3>
-  <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-    <input type="text" id="newYearInput" placeholder="مثال: الفرقة الأولى" style="flex: 1;">
-    <button type="button" id="addYearBtn">إضافة</button>
-  </div>
-  <ul id="yearsList" style="list-style: none; padding: 0;"></ul>
-</div>
     <script src="script.js"></script>
 </body>
 </html>
